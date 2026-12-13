@@ -13,11 +13,14 @@ for(const file of ['index',...films.map(f=>'projetos/'+f.id)]){
  titles.add(html.match(/<title>(.+?)<\/title>/)[1])
  descs.add(html.match(/meta name="description" content="([^"]+)"/)[1])
  for(const m of html.matchAll(/(?:href|srcset|src|poster)="(\/[^"]*)"/g)){
-  const [path,hash]=m[1].split('#')
-  if(hash)assert.ok(home.includes('id="'+hash+'"'),hash)
-  assert.ok(existsSync('dist'+path)||existsSync('dist'+path+'.html'),path)
+  for(const candidate of m[1].split(',')){
+   const [path,hash]=candidate.trim().split(/\s/)[0].split('#')
+   if(hash)assert.ok(home.includes('id="'+hash+'"'),hash)
+   assert.ok(existsSync('dist'+path)||existsSync('dist'+path+'.html'),path)
+  }
  }
  assert.ok(!html.includes('H:\\')&&!html.includes('undefined'))
+ for(const [tag] of html.matchAll(/<a\s[^>]*>/g))assert.match(tag,/ href="[^"]+"/)
 }
 assert.equal(titles.size,films.length+1)
 assert.equal(descs.size,titles.size)

@@ -127,6 +127,25 @@
  .nav{height:68px}
  .heroFoot{bottom:18px}
 }
+.note{font-size:14px;color:#b7baaf;margin-top:42px;max-width:69ch}
+.hero h1{letter-spacing:-.046em;font-stretch:84%}
+.hero h1 span{font-kerning:normal}
+@media(max-width:700px){
+ .grid.filtered{grid-auto-flow:dense}
+ .grid.filtered .film:not([hidden]):last-of-type{grid-column:span 2}
+ .grid.filtered .f9 .still{height:55vw}
+ .intro .actions{gap:clamp(10px,4vw,22px)}
+ .intro .under{gap:4px}
+}
+@media(max-width:350px){
+ .intro .solid{padding-inline:10px}
+ .hero h1{font-size:18vw}
+ .credits small{max-width:145px}
+}
+@media(min-width:701px) and (max-width:960px){
+ .hero h1{font-size:10.35vw}
+ .intro p{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

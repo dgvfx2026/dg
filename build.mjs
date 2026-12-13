@@ -56,8 +56,8 @@ function page(body,f){
 </head><body id="inicio" class="${f?'detail':'home'}">${header}<main id="conteudo">${body}</main>${footer}</body></html>`
 }
 const cards=films.map((f,i)=>`<article class="film f${i} reveal" data-tags="${f.tags.join(' ')}">
-<a href="${route(f)}" data-film="${f.id}" aria-label="Assistir a ${f.name}">
-<div class="still"><img loading="lazy" decoding="async" width="${f.wide?960:640}" height="${f.wide?540:1138}" src="/media/${f.id}-sm.webp" style="object-position:50% ${f.pos||50}%" alt="${f.alt}">
+<a href="${route(f)}" data-film="${f.id}">
+<div class="still"><img loading="lazy" decoding="async" width="${f.wide?960:640}" height="${f.wide?540:1138}" src="/media/${f.id}-sm.webp" ${f.wide?'':`srcset="/media/${f.id}-xs.webp 360w, /media/${f.id}-sm.webp 640w" sizes="(max-width:700px) 44vw, 32vw"`} style="object-position:50% ${f.pos||50}%" alt="${f.alt}">
 <span class="watch">${play}</span><time datetime="PT${f.duration}S">00:${f.duration}</time></div>
 <div class="caption"><h3>${f.name}</h3><span>${f.type}</span></div></a>
 ${i===0?citation:''}<template><p>${f.text}</p></template></article>`).join('')
@@ -77,7 +77,8 @@ const home=`<section class="hero" aria-label="Filmes em destaque">
 <section class="brands wrap" id="marcas"><h2>Marcas com as quais já trabalhei</h2><div>${brands.map((b,i)=>`<img src="/media/marca-${i}.webp" alt="${b}" loading="lazy">`).join('')}</div></section>
 <section class="wrap block" id="projetos"><div class="label">${star} Portfólio</div><h2>Projetos selecionados</h2>
 <div class="filters" role="group" aria-label="Filtrar projetos">${categories.map((c,i)=>`<button aria-pressed="${!i}">${c}</button>`).join('')}</div>
-<div class="grid">${cards}</div></section>
+<div class="grid">${cards}</div>
+<p class="note">Seleção de trabalhos profissionais e estudos autorais. A presença de um produto em cena não implica contratação pela marca.</p></section>
 <section class="wrap block split" id="servicos"><div><div class="label">${star} Serviços</div><h2>O que faço</h2></div>
 <div>${services.map(([name,desc,index],i)=>`<details ${i?'':'open'}><summary><span>0${i+1}</span><h3>${name}</h3></summary><p>${desc}</p><a class="under" href="${route(films[index])}">Ver ${films[index].name} ${arrow}</a></details>`).join('')}</div></section>
 <section class="wrap block split" id="sobre"><img class="portrait reveal" src="/media/douglas-ferreira.webp" width="1024" height="1024" loading="lazy" alt="Retrato de Douglas Ferreira">
@@ -86,7 +87,7 @@ const home=`<section class="hero" aria-label="Filmes em destaque">
 <p>Antes de abrir qualquer ferramenta, procuro a imagem que conta a ideia. Para Natura Ekos, foi uma gota de água. A partir dela, construí o percurso pela floresta até o frasco, do conceito à finalização.</p>${citation}</div></section>
 <dialog aria-labelledby="film-title"><div class="player"><button class="circle close" aria-label="Fechar player" autofocus>×</button>
 <video playsinline controls preload="none"></video>
-<div class="info"><h2 id="film-title"></h2><p></p><div><a class="under more">Ver projeto ${arrow}</a><a class="under budget" target="_blank" rel="noopener">Pedir orçamento ${arrow}</a></div></div></div></dialog>`
+<div class="info"><h2 id="film-title"></h2><p></p><div><a class="under more" href="#projetos">Ver projeto ${arrow}</a><a class="under budget" href="${quote}" target="_blank" rel="noopener">Pedir orçamento ${arrow}</a></div></div></div></dialog>`
 write('index.html',page(home))
 const stamp=s=>'00:00:'+String(s).padStart(2,'0')+'.000'
 function captions(id,cues,duration){

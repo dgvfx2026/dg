@@ -89,6 +89,9 @@ function showcase(){
   const title=card?.querySelector('h3').textContent||'Showreel · DG Ferreira'
   $('#film-title').textContent=title
   $('.info p').textContent=card?.querySelector('template').content.textContent||'Dez filmes em 29 segundos. Publicidade com IA, FOOH e cinematics.'
+  $('.info .citation')?.remove()
+  const award=card?.querySelector('.citation')
+  if(award)$('.info p').after(award.cloneNode(true))
   $('.more').href=card?a.href:'#projetos'
   $('.more').firstChild.textContent=card?'Ver projeto ':'Explorar filmes '
   $('.budget').href=$('.talk').href.split('?')[0]+'?text='+encodeURIComponent('Olá, Douglas! Vi '+(card?'o filme '+title:'seu showreel')+' e quero pedir um orçamento.')
