@@ -67,6 +67,9 @@ function showcase(){
  }
  $('.prev').onclick=()=>advance(-1)
  $('.next').onclick=()=>advance(1)
+ matchMedia('(max-width:700px) and (orientation:portrait)').onchange=()=>{
+  if(!index&&bg.hasAttribute('src'))advance(0)
+ }
  const filters=all('.filters button')
  filters.forEach((b,i)=>b.onclick=()=>{
   filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
@@ -95,7 +98,7 @@ function showcase(){
   video.setAttribute('aria-label',title)
   video.poster='/media/'+(card?id:'natura-ekos')+'.webp'
   video.src='/media/'+id+'.mp4'
-  dialog.classList.toggle('tall',!!card&&card.querySelector('img').width>0&&card.querySelector('img').getAttribute('width')==='640')
+  dialog.classList.toggle('tall',card?.querySelector('img').getAttribute('width')==='640')
   dialog.showModal()
   sync()
   video.play().catch(()=>{})
